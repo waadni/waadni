@@ -934,3 +934,16 @@ applyLang(initial,false);
 </body>
 </html>
 <script data-goatcounter="https://waadni.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+function track(name){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});}else{new Image().src='https://waadni.goatcounter.com/count?p='+encodeURIComponent(name)+'&t='+encodeURIComponent(name)+'&e=1&rnd='+Date.now();}}catch(e){}}
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('a,button');if(!el)return;var t=(el.textContent||'').trim().toLowerCase();
+if(/جرّب الآن|try it now/.test(t))track('try_click');
+else if(/أبي النسخة الكاملة|i want the full version/.test(t))track('full_version_requested');
+else if(/نسخ التذكير|copy.*reminder/.test(t))track('reminder_copied');
+else if(/إضافة للتقويم|add to calendar|\(ics\)/.test(t))track('calendar_added');
+else if(/استخرج التذكير|extract my reminder|فاتورة كهرباء|عقد إيجار|رخصة محل|^.*اشتراك.*$|electricity bill|rental contract|business licence|subscription/.test(t))track('document_analyzed');
+},true);
+document.addEventListener('change',function(e){if(e.target&&e.target.type==='file'&&e.target.files&&e.target.files.length)track('document_analyzed');},true);
+})();
+</script>
